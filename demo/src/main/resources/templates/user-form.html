@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Form</title>
+</head>
+<body>
+
+<h2 th:text="${user.id} != null ? 'Edit User' : 'Add New User'"></h2>
+
+<form th:action="@{/users/save}" th:object="${user}" method="post">
+
+    <!-- Hidden ID -->
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" />
+    <br><br>
+
+    <label>Email:</label>
+    <input type="text" th:field="*{email}" />
+    <br><br>
+
+    <label>Gender:</label>
+    <input type="radio" th:field="*{gender}" value="Male"/> Male
+    <input type="radio" th:field="*{gender}" value="Female"/> Female
+    <br><br>
+
+    <label>Country:</label>
+    <select th:field="*{country}">
+        <option value="">-- Select --</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="UK">UK</option>
+    </select>
+    <br><br>
+
+    <!-- Preferences -->
+    <h3>Preferences</h3>
+
+    <input type="checkbox" name="preferences" value="subscribe"
+           th:checked="${selectedPreferences != null and selectedPreferences.contains('subscribe')}" />
+    Subscribe
+
+    <input type="checkbox" name="preferences" value="like"
+           th:checked="${selectedPreferences != null and selectedPreferences.contains('like')}" />
+    Like
+
+    <input type="checkbox" name="preferences" value="paid"
+           th:checked="${selectedPreferences != null and selectedPreferences.contains('paid')}" />
+    Paid
+
+    <input type="checkbox" name="preferences" value="free"
+           th:checked="${selectedPreferences != null and selectedPreferences.contains('free')}" />
+    Free
+
+    <br><br>
+
+    <!-- Cars -->
+    <h3>Car Details</h3>
+
+    <div id="carSection">
+        <div th:each="car, stat : *{cars}">
+            Brand:
+            <input type="text"
+                   th:field="*{cars[__${stat.index}__].brand}" />
+
+            Model:
+            <input type="text"
+                   th:field="*{cars[__${stat.index}__].model}" />
+
+            <br><br>
+        </div>
+    </div>
+
+    <button type="button" onclick="addCar()">Add Car</button>
+
+    <br><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+<br>
+<a th:href="@{/users/list}">Back to List</a>
+
+<script>
+    function addCar() {
+        const index = document.querySelectorAll("#carSection div").length;
+
+        const div = document.createElement("div");
+        div.innerHTML =
+            'Brand: <input type="text" name="cars['+index+'].brand"/> ' +
+            'Model: <input type="text" name="cars['+index+'].model"/> <br><br>';
+
+        document.getElementById("carSection").appendChild(div);
+    }
+</script>
+
+</body>
+</html>

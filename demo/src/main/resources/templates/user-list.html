@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List</title>
+</head>
+<body>
+
+<h2>All Users</h2>
+
+<table border="1" cellpadding="5">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Country</th>
+        <th>Preferences</th>
+        <th>Cars</th>
+        <th>Edit</th>
+    </tr>
+
+    <tr th:each="user : ${users}">
+
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.gender}"></td>
+        <td th:text="${user.country}"></td>
+
+        <!-- Preferences -->
+        <td>
+            <span th:if="${user.preferences != null}"
+                  th:each="pref : ${#strings.arraySplit(user.preferences, ',')}"
+                  th:text="${pref}"
+                  style="margin-right:5px;">
+            </span>
+        </td>
+
+        <!-- Cars -->
+        <td>
+            <ul>
+                <li th:each="car : ${user.cars}"
+                    th:text="${car.brand + ' - ' + car.model}">
+                </li>
+            </ul>
+        </td>
+
+        <td>
+            <a th:href="@{/users/edit/{id}(id=${user.id})}">
+                Edit
+            </a>
+        </td>
+
+    </tr>
+
+</table>
+
+<br>
+
+<a th:href="@{/users/new}">Add New User</a>
+
+</body>
+</html>
